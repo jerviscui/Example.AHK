@@ -142,6 +142,32 @@ MainLoop() {
     }
 }
 
+; ../ to 。。、
+:?B0COZ:../:: {
+    if IsCnIME()
+    {
+        SendInput("{Backspace 3}{U+002E}{U+002E}{U+002F}")
+    }
+    else
+    {
+        ; only for cn to en
+        SendInput("{Tab}")
+    }
+}
+
+; ./ to 。、
+:?B0COZ:./:: {
+    if IsCnIME()
+    {
+        SendInput("{Backspace 2}{U+002E}{U+002F}")
+    }
+    else
+    {
+        ; only for cn to en
+        SendInput("{Tab}")
+    }
+}
+
 ; /// to 、、、
 :?B0COZ:///:: {
     if IsCnIME()
