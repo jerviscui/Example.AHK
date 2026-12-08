@@ -21,6 +21,65 @@ MainLoop() {
     SwitchToCn()
 }
 
+#Hotstring EndChars `t
+#Hotstring T0
+
+;#region Visual Studio
+#HotIf WinActive("ahk_exe Obsidian.exe")
+; 》》  to >>
+:*?COZ:>> :: {
+    if IsCnIME()
+    {
+        SendInput("{U+003E}{U+003E}{Space}")
+    }
+    else
+    {
+        ; only for cn to en
+        SendInput("{U+003E}{U+003E}{Space}")
+        ; SendInput("{U+300B}{U+300B}{Space}")
+    }
+}
+
+; 》 to >
+:*?COZ:> :: {
+    if IsCnIME()
+    {
+        SendInput("{U+003E}{Space}")
+    }
+    else
+    {
+        ; only for cn to en
+        SendInput("{U+003E}{Space}")
+        ; SendInput("{U+300B}")
+    }
+}
+
+; `` to ··
+:*?COZ:````:: {
+    if IsCnIME()
+    {
+        SendInput("{U+0060}{U+0060}{Left}")
+    }
+    else {
+        ; only for cn to en
+        SendInput("{U+0060}{U+0060}{Left}")
+    }
+}
+
+; 【【 to [[]]
+:*?COZ:[[:: {
+    if IsCnIME()
+    {
+        SendInput("{U+005B}{U+005B}{U+005D}{U+005D}{Left 2}")
+    }
+    else {
+        ; todo: some app use SendInput("{U+005B}{U+005B}{U+005D}{U+005D}{Left 2}")
+        SendInput("{U+005B}{U+005B}")
+    }
+}
+#HotIf
+;#endregion
+
 ; 微信输入法自身支持了
 ; 中文时将 / 输出为 、
 ; /:: {
@@ -41,8 +100,6 @@ MainLoop() {
 }
 
 +]:: SendText("}")
-
-#Hotstring EndChars `t
 
 ; , to ，
 :?B0COZ:,:: {
@@ -83,34 +140,6 @@ MainLoop() {
         ; only for cn to en
         SendInput("{U+003C}{U+003E}{Tab}")
         ; SendInput("{U+300A}{U+300B}{Left}")
-    }
-}
-
-; 》》  to >>
-:*?COZ:>> :: {
-    if IsCnIME()
-    {
-        SendInput("{U+003E}{U+003E}{Space}")
-    }
-    else
-    {
-        ; only for cn to en
-        SendInput("{U+003E}{U+003E}{Space}")
-        ; SendInput("{U+300B}{U+300B}{Space}")
-    }
-}
-
-; 》 to >
-:*?COZ:> :: {
-    if IsCnIME()
-    {
-        SendInput("{U+003E}{Space}")
-    }
-    else
-    {
-        ; only for cn to en
-        SendInput("{U+003E}{Space}")
-        ; SendInput("{U+300B}")
     }
 }
 
@@ -450,18 +479,6 @@ MainLoop() {
     }
 }
 
-; `` to ··
-:*?COZ:````:: {
-    if IsCnIME()
-    {
-        SendInput("{U+0060}{U+0060}{Left}")
-    }
-    else {
-        ; only for cn to en
-        SendInput("{U+0060}{U+0060}{Left}")
-    }
-}
-
 ; ` to ·
 :?COZ:``:: {
     if IsCnIME()
@@ -472,18 +489,6 @@ MainLoop() {
         ; only for cn to en
         SendInput("{U+0060}")
         ; SendInput("{U+00B7}")
-    }
-}
-
-; 【【 to [[]]
-:*?COZ:[[:: {
-    if IsCnIME()
-    {
-        SendInput("{U+005B}{U+005B}{U+005D}{U+005D}{Left 2}")
-    }
-    else {
-        ; todo: some app use SendInput("{U+005B}{U+005B}{U+005D}{U+005D}{Left 2}")
-        SendInput("{U+005B}{U+005B}")
     }
 }
 
