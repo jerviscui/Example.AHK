@@ -700,11 +700,11 @@ $t::
 #HotIf
 ;#endregion
 
-$!e:: Send "{Up}"
-$!s:: Send "{Left}"
-$!d:: Send "{Down}"
-$!f:: Send "{Right}"
-$!4:: Send "!{F4}"
+; $!e:: Send "{Up}"
+; $!s:: Send "{Left}"
+; $!d:: Send "{Down}"
+; $!f:: Send "{Right}"
+; $!4:: Send "!{F4}"
 
 $!o:: {
     Click "Right"
